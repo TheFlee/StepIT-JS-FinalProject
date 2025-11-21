@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="./scripts/global.js"></script>
+    <script defer src="./scripts/product.js"></script>
+    <title>Product</title>
+</head>
+
+<body>
+    <header class="w-full border-b border-gray-300 flex justify-center items-center">
+        <div class="w-[1440px] px-[100px] pt-4 h-[100px] flex justify-between items-center">
+            <a href="./index.html">
+                <h1 class="inter-bold text-[24px]">Exclusive</h3>
+            </a>
+            <div class="flex items-center gap-[24px]">
+                <div class="flex items-center bg-[#F5F5F5] gap-[32px] rounded-sm px-4">
+                    <input id="search" type="text" class="focus:outline-none text-[12px] w-full"
+                        placeholder="What are you looking for?">
+                    <button id="searchBtn" type="button" class="cursor-pointer">
+                        <img class="w-[32px] h-[32px]" src="./assets/icons/search.svg" alt="search.svg">
+                    </button>
+                </div>
+                <div class="flex gap-[16px]">
+                    <a href="./basket.html">
+                        <img class="w-[32px] h-[32px]" src="./assets/icons/cart.svg" alt="cart.svg">
+                    </a>
+                    <a id="userIcon" href="./login.html">
+                        <img class="w-[32px] h-[32px]" src="./assets/icons/user.svg" alt="user.svg">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="searchPopup" class="hidden fixed top-[100px] left-0 w-full h-[calc(100%-100px)] 
+                bg-black/40 backdrop-blur-sm flex justify-center items-start py-10 z-40">
+
+            <div class="w-[90%] max-w-[1400px] bg-white rounded-lg shadow-xl p-10">
+                <h2 id="searchTitle" class="text-[24px] poppins-semibold mb-8">Results</h2>
+
+                <div id="searchResults" class="grid grid-cols-4 gap-10">
+                    <!-- Dynamic results -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="px-[100px] py-18 flex flex-col mb-35">
+        <div id="productDetails" class="flex gap-10"></div>
+        <div class="pt-45">
+            <div class="flex items-center gap-[10px] mb-15">
+                <div class="w-5 h-10 bg-[#DB4444] rounded-sm"></div>
+                <h4 class="poppins-semibold text-[#DB4444]">Related Items</h4>
+            </div>
+            <div id="relatedItems" class="w-full h-auto grid grid-cols-4 gap-[30px]">
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full bg-black text-white pt-[80px] pb-6 flex flex-col items-center">
+        <div class="w-[1440px] flex justify-between pb-[85px] px-[100px]">
+            <div class="flex flex-col gap-6">
+                <h2 class="text-[24px] poppins-medium">Exclusive</h2>
+                <p class="poppins-medium text-[20px]">Subscribe</p>
+                <p>Get 10% off your first order</p>
+                <div class="w-[215px] flex items-center border border-white rounded-sm overflow-hidden">
+                    <input type="email" placeholder="Enter your email"
+                        class="bg-transparent px-3 py-2 w-full focus:outline-none">
+                    <button class="mx-2 cursor-pointer">
+                        <img src="./assets/icons/send.svg" alt="send.svg" class="w-[24px] h-[24px]">
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <h2 class="text-[24px] poppins-medium mb-2">Support</h2>
+                <a class="hover:underline" target="_blank" href="https://maps.app.goo.gl/WdDyD86edovcr9Jg7">111 Bijoy
+                    sarani, Dhaka, <br> DH 1515, Bangladesh.</a>
+                <a class="hover:underline" href="mailto:exclusive@gmail.com">exclusive@gmail.com</a>
+                <a class="hover:underline" href="tel:+88015-88888-9999">+88015-88888-9999</a>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <h2 class="text-[24px] poppins-medium mb-2">Account</h2>
+                <a href="" class="hover:underline">My Account</a>
+                <a href="./login.html" class="hover:underline">Login / Register</a>
+                <a href="./basket.html" class="hover:underline">Basket</a>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <h2 class="text-[24px] poppins-medium mb-2">Quick Link</h2>
+                <a href="" class="hover:underline">Privacy Policy</a>
+                <a href="" class="hover:underline">Terms Of Use</a>
+            </div>
+
+            <div class="flex flex-col">
+                <h2 class="text-[24px] poppins-medium mb-6">Download App</h2>
+                <p class="poppins-medium mb-2 text-gray-400 text-[12px]">Save $3 with App New User Only</p>
+                <div class="flex items-center gap-2 mb-4">
+                    <a href=""><img src="./assets/icons/qrcode.svg" alt="qrcode.svg" class="w-[76px] h-[76px]"></a>
+                    <div class="flex flex-col gap-2">
+                        <a href=""><img src="./assets/icons/googleplay.svg" alt="googleplay.svg"></a>
+                        <a href=""><img src="./assets/icons/appstore.svg" alt="appstore.svg"></a>
+                    </div>
+                </div>
+                <div class="flex justify-start gap-6 mt-2">
+                    <a href=""><img src="./assets/icons/facebook.svg" alt="facebook.svg"></a>
+                    <a href=""><img src="./assets/icons/twitter.svg" alt="twitter.svg"></a>
+                    <a href=""><img src="./assets/icons/instagram.svg" alt="instagram.svg"></a>
+                    <a href=""><img src="./assets/icons/linkedin.svg" alt="linkedin.svg"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full flex justify-center gap-1 text-[12px] text-[#F9F9F933] pt-4 border-t">
+            <p>&copy; Copyright Rimel 2022. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

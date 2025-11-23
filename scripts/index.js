@@ -5,6 +5,23 @@ const hideBtn = document.getElementById("hideBtn")
 let allProducts = []
 let productsLoaded = 0
 
+const refreshAccessToken = async () => {
+    const refreshToken = localStorage.getItem(REFRESH_KEY)
+
+    try {
+        const res = await fetch("https://ilkinibadov.com/api/v1/auth/refresh", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ refreshToken })
+        })
+        const data = await res.json()
+        localStorage.setItem(ACCESS_KEY, data.accessToken)
+        return data.accessToken
+    } catch (error) {
+        console.error(error)
+    }
+}
+
 const loadProducts = async () => {
     try {
         const res = await fetch("https://ilkinibadov.com/api/v1/products")
